@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🥚 Pashalnaya.Cifra</title>
+    <style>
+        /* ===== ОСНОВНЫЕ СТИЛИ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: #0a0a0f;
+            color: #00ffc8;
+            min-height: 100vh;
+            padding: 20px;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 200, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 0, 200, 0.03) 0%, transparent 50%);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(0, 255, 200, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 200, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.5);
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #ff00c8;
+            text-shadow: 0 0 20px rgba(255, 0, 200, 0.5);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .balance {
+            font-size: 18px;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            padding: 8px 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        /* ===== ТАБЫ ===== */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab:hover {
+            background: rgba(0, 255, 200, 0.1);
+            border-color: rgba(0, 255, 200, 0.3);
+        }
+
+        .tab.active {
+            background: rgba(0, 255, 200, 0.15);
+            border-color: rgba(0, 255, 200, 0.4);
+            color: #00ffc8;
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.1);
+        }
+
+        /* ===== КНОПКИ ===== */
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ffc8, #00ccff);
+            color: #0a0a0f;
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(0, 255, 200, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff00c8, #ff0066);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(255, 0, 200, 0.2);
+        }
+
+        .btn-danger:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(255, 0, 200, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 255, 200, 0.1);
+            color: #00ffc8;
+            border: 1px solid rgba(0, 255, 200, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 200, 0.2);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.1);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #0a0a0f;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 10px;
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        .section {
+            display: none;
+            background: rgba(0, 255, 200, 0.03);
+            border: 1px solid rgba(0, 255, 200, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* ===== КОМНАТЫ ===== */
+        .room-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .room-card {
+            background: rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            border-radius: 8px;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .room-card:hover {
+            border-color: rgba(0, 255, 200, 0.4);
+            background: rgba(0, 255, 200, 0.08);
+        }
+
+        .room-code {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        .room-details {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .room-details span {
+            color: #00ffc8;
+        }
+
+        /* ===== АКТИВНАЯ КОМНАТА ===== */
+        .room-active {
+            display: none;
+        }
+
+        .room-active.active {
+            display: block;
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 480px) {
+            .players-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .player-slot {
+            background: rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .player-slot.occupied {
+            border-color: rgba(0, 255, 200, 0.4);
+            background: rgba(0, 255, 200, 0.08);
+        }
+
+        .player-name {
+            font-size: 16px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .player-number {
+            font-size: 48px;
+            font-weight: 900;
+            text-shadow: 0 0 40px currentColor;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-badge.waiting {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .status-badge.ready {
+            background: rgba(0, 255, 200, 0.2);
+            color: #00ffc8;
+        }
+        .status-badge.opened {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+        }
+        .status-badge.winner {
+            background: rgba(255, 215, 0, 0.3);
+            color: #ffd700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .bet-area {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .bet-area select {
+            padding: 10px 16px;
+            background: rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .bet-area select option {
+            background: #0a0a0f;
+        }
+
+        /* ===== БИРЖА ===== */
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .market-item {
+            background: rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .market-item:hover {
+            border-color: rgba(0, 255, 200, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .market-item .number {
+            font-size: 36px;
+            font-weight: 900;
+            margin: 10px 0;
+            text-shadow: 0 0 30px currentColor;
+        }
+
+        .market-item .rarity-label {
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .market-item .price {
+            font-size: 18px;
+            color: #ffd700;
+            margin: 10px 0;
+        }
+
+        .market-item .seller {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ===== КОЛЛЕКЦИЯ ===== */
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .collection-item {
+            background: rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.1);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .collection-item:hover {
+            border-color: rgba(0, 255, 200, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .collection-item .number {
+            font-size: 28px;
+            font-weight: 900;
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        .collection-item .rarity-label {
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: block;
+            margin: 4px 0;
+        }
+
+        .collection-item .actions {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 8px;
+        }
+
+        /* ===== ЧАТ ===== */
+        .chat-section {
+            background: rgba(0, 255, 200, 0.03);
+            border: 1px solid rgba(0, 255, 200, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding-right: 10px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(0, 255, 200, 0.05);
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 200, 0.3);
+            border-radius: 4px;
+        }
+
+        .chat-msg {
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            border-radius: 6px;
+            background: rgba(0, 255, 200, 0.05);
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            border-left: 2px solid rgba(0, 255, 200, 0.2);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .chat-msg.system {
+            border-left-color: #ffd700;
+            color: #ffd700;
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .chat-msg .msg-name {
+            color: #00ffc8;
+            font-weight: 700;
+        }
+
+        .chat-msg .msg-number {
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            font-size: 12px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input-area input:focus {
+            border-color: rgba(0, 255, 200, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.1);
+        }
+
+        .chat-input-area input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== МОДАЛЬНЫЕ ОКНА ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #12121a;
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 16px;
+            padding: 30px 40px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 10px 0;
+            background: rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Orbitron', monospace;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .modal-content input:focus,
+        .modal-content select:focus {
+            border-color: rgba(0, 255, 200, 0.5);
+        }
+
+        .modal-content select option {
+            background: #12121a;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .modal-sub {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 20px;
+        }
+
+        /* ===== RESULT OVERLAY ===== */
+        .result-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .result-overlay.active {
+            display: flex;
+        }
+
+        .result-box {
+            background: rgba(0, 255, 200, 0.05);
+            border: 2px solid rgba(0, 255, 200, 0.3);
+            border-radius: 20px;
+            padding: 40px 60px;
+            max-width: 500px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-box .result-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .result-box .result-sub {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 20px;
+        }
+
+        .result-box .result-number {
+            font-size: 72px;
+            font-weight: 900;
+            margin: 20px 0;
+            text-shadow: 0 0 60px currentColor;
+        }
+
+        .result-close {
+            margin-top: 20px;
+        }
+
+        /* ===== РЕДКОСТИ ===== */
+        .rarity-common {
+            color: #8a8a8a;
+        }
+        .rarity-uncommon {
+            color: #4a8aff;
+        }
+        .rarity-rare {
+            color: #b44aff;
+        }
+        .rarity-epic {
+            color: #ff4aff;
+        }
+        .rarity-legendary {
+            color: #ffd700;
+        }
+        .rarity-mythic {
+            color: #ff0044;
+            text-shadow: 0 0 40px #ff0044, 0 0 80px #ff0044;
+        }
+
+        /* ===== УТИЛИТЫ ===== */
+        .hidden {
+            display: none !important;
+        }
+        .mt-10 {
+            margin-top: 10px;
+        }
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+        .flex-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px currentColor;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 0;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 14px;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .modal-content {
+                padding: 20px;
+                margin: 20px;
+            }
+            .result-box {
+                padding: 20px;
+                margin: 20px;
+            }
+            .market-grid {
+                grid-template-columns: 1fr;
+            }
+            .collection-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="logo" onclick="switchTab('rooms')">🥚 <span>PASHALNAYA</span>.CIFRA</div>
+            <div class="header-right">
+                <div class="balance">🪙 <span id="balanceDisplay">1000</span> монет</div>
+            </div>
+        </header>
+
+        <!-- ===== ТАБЫ ===== -->
+        <div class="tabs">
+            <button class="tab active" data-tab="rooms" onclick="switchTab('rooms')">🎮 Баттлы</button>
+            <button class="tab" data-tab="market" onclick="switchTab('market')">🏦 Биржа</button>
+            <button class="tab" data-tab="collection" onclick="switchTab('collection')">📦 Коллекция</button>
+        </div>
+
+        <!-- ===== ВКЛАДКА: БАТТЛЫ ===== -->
+        <div class="section active" id="tab-rooms">
+            <div id="roomsSection">
+                <div class="section-title">
+                    <span>🔥 АКТИВНЫЕ БАТТЛЫ</span>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <button class="btn btn-primary" onclick="openCreateModal()">➕ СОЗДАТЬ</button>
+                        <button class="btn btn-secondary" onclick="openJoinModal()">🔗 ПРИСОЕДИНИТЬСЯ</button>
+                    </div>
+                </div>
+                <div class="room-list" id="roomList">
+                    <div class="empty-state">
+                        Нет активных комнат<br>
+                        <span style="font-size:12px;">Создайте или присоединитесь к баттлу</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Активная комната -->
+            <div class="room-active" id="roomActive">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                    <div>
+                        <div style="font-size:12px;color:rgba(255,255,255,0.4);">КОМНАТА</div>
+                        <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:4px;" id="roomCodeDisplay">----</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="leaveRoom()">✕ Выйти</button>
+                </div>
+
+                <div class="players-grid" id="playersGrid">
+                    <div class="player-slot" id="slot0">
+                        <div class="player-name">Игрок 1</div>
+                        <div class="player-status status-badge waiting">Ожидание</div>
+                        <div class="player-number hidden" id="num0"></div>
+                        <div class="player-score hidden" id="score0"></div>
+                    </div>
+                    <div class="player-slot" id="slot1">
+                        <div class="player-name">Игрок 2</div>
+                        <div class="player-status status-badge waiting">Ожидание</div>
+                        <div class="player-number hidden" id="num1"></div>
+                        <div class="player-score hidden" id="score1"></div>
+                    </div>
+                </div>
+
+                <div class="bet-area">
+                    <span style="color:rgba(255,255,255,0.5);font-size:12px;">СТАВКА:</span>
+                    <select id="betAmount">
+                        <option value="50">50 монет</option>
+                        <option value="100" selected>100 монет</option>
+                        <option value="200">200 монет</option>
+                        <option value="500">500 монет</option>
+                    </select>
+                    <button class="btn btn-primary" id="openBtn" onclick="openCase()">🎰 ОТКРЫТЬ</button>
+                    <span style="font-size:12px;color:rgba(255,255,255,0.3);" id="turnIndicator">Ожидайте...</span>
+                </div>
+
+                <button class="btn btn-secondary" onclick="resetRoom()" style="font-size:10px;padding:6px 12px;">🔄 Сбросить комнату</button>
+            </div>
+        </div>
+
+        <!-- ===== ВКЛАДКА: БИРЖА ===== -->
+        <div class="section" id="tab-market">
+            <div class="section-title">
+                <span>🏦 БИРЖА ЧИСЕЛ</span>
+                <span style="font-size:12px;color:rgba(255,255,255,0.3);">Покупайте и продавайте редкие числа</span>
+            </div>
+            <div class="market-grid" id="marketGrid">
+                <div class="empty-state">
+                    На бирже пока нет лотов<br>
+                    <span style="font-size:12px;">Откройте шкатулку и выставите редкое число на продажу!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== ВКЛАДКА: КОЛЛЕКЦИЯ ===== -->
+        <div class="section" id="tab-collection">
+            <div class="section-title">
+                <span>📦 МОЯ КОЛЛЕКЦИЯ</span>
+                <span style="font-size:12px;color:rgba(255,255,255,0.3);" id="collectionCount">0 чисел</span>
+            </div>
+            <div class="collection-grid" id="collectionGrid">
+                <div class="empty-state">
+                    У вас пока нет чисел<br>
+                    <span style="font-size:12px;">Откройте шкатулку в баттле!</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== MODAL CREATE ===== -->
+    <div class="modal" id="createModal">
+        <div class="modal-content">
+            <div class="modal-title">🚀 СОЗДАТЬ БАТТЛ</div>
+            <div class="modal-sub">Введите название комнаты (или оставьте пустым)</div>
+            <input type="text" id="roomNameInput" placeholder="Название комнаты" maxlength="20">
+            <button class="btn btn-primary" onclick="createRoom()" style="width:100%;">СОЗДАТЬ</button>
+            <button class="btn btn-secondary" onclick="closeModal('createModal')" style="width:100%;margin-top:10px;">ОТМЕНА</button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL JOIN ===== -->
+    <div class="modal" id="joinModal">
+        <div class="modal-content">
+            <div class="modal-title">🔗 ПРИСОЕДИНИТЬСЯ</div>
+            <div class="modal-sub">Введите код комнаты</div>
+            <input type="text" id="joinCodeInput" placeholder="Например: ABC123" maxlength="10" style="text-transform:uppercase;">
+            <button class="btn btn-primary" onclick="joinRoom()" style="width:100%;">ПРИСОЕДИНИТЬСЯ</button>
+            <button class="btn btn-secondary" onclick="closeModal('joinModal')" style="width:100%;margin-top:10px;">ОТМЕНА</button>
+        </div>
+    </div>
+
+    <!-- ===== MODAL SELL ===== -->
+    <div class="modal" id="sellModal">
+        <div class="modal-content">
+            <div class="modal-title">💰 ПРОДАТЬ ЧИСЛО</div>
+            <div class="modal-sub" id="sellNumberDisplay">Число: 67</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:10px;">Укажите цену в монетах</div>
+            <input type="number" id="sellPriceInput" value="500" min="10" max="100000">
+            <button class="btn btn-gold" onclick="confirmSell()" style="width:100%;">ВЫСТАВИТЬ НА БИРЖУ</button>
+            <button class="btn btn-secondary" onclick="closeModal('sellModal')" style="width:100%;margin-top:10px;">ОТМЕНА</button>
+        </div>
+    </div>
+
+    <!-- ===== RESULT OVERLAY ===== -->
+    <div class="result-overlay" id="resultOverlay">
+        <div class="result-box">
+            <div class="result-title" id="resultTitle">🎉 ПОБЕДА!</div>
+            <div class="result-sub" id="resultSub">Вы выиграли баттл!</div>
+            <div class="result-number" id="resultNumber">67</div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.5);" id="resultRarity">МИФИЧЕСКОЕ</div>
+            <button class="btn btn-gold result-close" id="sellBtnResult" onclick="openSellModal()" style="display:none;">💰 ВЫСТАВИТЬ НА БИРЖУ</button>
+            <button class="btn btn-primary result-close" onclick="closeResult()">ОК</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  🥚  PASHALNAYA.CIFRA  —  С БИРЖЕЙ
+        // ============================================================
+
+        // ---------- ДАННЫЕ ----------
+        const NUMBERS = [
+            { id: 1, value: 1488228, rarity: 'common', label: 'Обычное', color: '#8a8a8a', weight: 30, basePrice: 50 },
+            { id: 2, value: 69, rarity: 'uncommon', label: 'Необычное', color: '#4a8aff', weight: 22, basePrice: 150 },
+            { id: 3, value: 228, rarity: 'uncommon', label: 'Необычное', color: '#4a8aff', weight: 18, basePrice: 150 },
+            { id: 4, value: 420, rarity: 'rare', label: 'Редкое', color: '#b44aff', weight: 12, basePrice: 500 },
+            { id: 5, value: 666, rarity: 'rare', label: 'Редкое', color: '#b44aff', weight: 8, basePrice: 500 },
+            { id: 6, value: 322, rarity: 'epic', label: 'Эпическое', color: '#ff4aff', weight: 5, basePrice: 2000 },
+            { id: 7, value: 1945, rarity: 'epic', label: 'Эпическое', color: '#ff4aff', weight: 3, basePrice: 2000 },
+            { id: 8, value: 777, rarity: 'legendary', label: 'Легендарное', color: '#ffd700', weight: 1.5, basePrice: 8000 },
+            { id: 9, value: 1337, rarity: 'legendary', label: 'Легендарное', color: '#ffd700', weight: 0.8, basePrice: 8000 },
+            { id: 10, value: 67, rarity: 'mythic', label: 'МИФИЧЕСКОЕ', color: '#ff0044', weight: 0.2, basePrice: 50000 },
+        ];
+
+        // ---------- СОСТОЯНИЕ ----------
+        let state = {
+            balance: 1000,
+            rooms: [],
+            currentRoom: null,
+            mySlot: null,
+            opened: false,
+            turn: 0,
+            // НОВОЕ: коллекция чисел
+            collection: [], // [{value, rarity, label, color}]
+            // НОВОЕ: биржа
+            market: [], // [{id, value, rarity, label, color, price, seller, timestamp}]
+            lastOpenedNumber: null, // для продажи после открытия
+            marketIdCounter: 0,
+        };
+
+        // ---------- ИНИЦИАЛИЗАЦИЯ ----------
+        function init() {
+            // Загружаем баланс
+            const saved = localStorage.getItem('pashalnaya_balance');
+            if (saved) state.balance = parseInt(saved);
+            updateBalance();
+
+            // Загружаем коллекцию
+            const savedCollection = localStorage.getItem('pashalnaya_collection');
+            if (savedCollection) {
+                state.collection = JSON.parse(savedCollection);
+            }
+
+            // Загружаем биржу
+            const savedMarket = localStorage.getItem('pashalnaya_market');
+            if (savedMarket) {
+                state.market = JSON.parse(savedMarket);
+                state.marketIdCounter = state.market.length > 0 ? Math.max(...state.market.map(m => m.id)) + 1 : 0;
+            }
+
+            // Загружаем комнаты
+            const savedRooms = localStorage.getItem('pashalnaya_rooms');
+            if (savedRooms) {
+                state.rooms = JSON.parse(savedRooms);
+            }
+
+            // Загружаем текущую комнату
+            const savedRoom = localStorage.getItem('pashalnaya_current');
+            if (savedRoom) {
+                const roomId = savedRoom;
+                const room = state.rooms.find(r => r.id === roomId);
+                if (room) {
+                    state.currentRoom = roomId;
+                    state.mySlot = room.players.findIndex(p => p.name === 'Вы');
+                    if (state.mySlot === -1) state.mySlot = 0;
+                    enterRoom(roomId);
+                    renderRooms();
+                    renderMarket();
+                    renderCollection();
+                    return;
+                }
+            }
+
+            renderRooms();
+            renderMarket();
+            renderCollection();
+        }
+
+        // ---------- СОХРАНЕНИЕ ----------
+        function save() {
+            localStorage.setItem('pashalnaya_balance', String(state.balance));
+            localStorage.setItem('pashalnaya_collection', JSON.stringify(state.collection));
+            localStorage.setItem('pashalnaya_market', JSON.stringify(state.market));
+            localStorage.setItem('pashalnaya_rooms', JSON.stringify(state.rooms));
+            if (state.currentRoom) {
+                localStorage.setItem('pashalnaya_current', state.currentRoom);
+            } else {
+                localStorage.removeItem('pashalnaya_current');
+            }
+        }
+
+        // ---------- БАЛАНС ----------
+        function updateBalance() {
+            document.getElementById('balanceDisplay').textContent = state.balance;
+            save();
+        }
+
+        // ---------- ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ----------
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`.tab[data-tab="${tab}"]`).classList.add('active');
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+
+            if (tab === 'market') renderMarket();
+            if (tab === 'collection') renderCollection();
+        }
+
+        // ---------- ГЕНЕРАЦИЯ КОДА ----------
+        function generateCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                code += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return code;
+        }
+
+        // ---------- ВЫБОР ЧИСЛА ----------
+        function rollNumber() {
+            const totalWeight = NUMBERS.reduce((sum, n) => sum + n.weight, 0);
+            let rand = Math.random() * totalWeight;
+            for (const num of NUMBERS) {
+                rand -= num.weight;
+                if (rand <= 0) return { ...num };
+            }
+            return { ...NUMBERS[0] };
+        }
+
+        // ---------- КОМНАТЫ ----------
+        function renderRooms() {
+            const list = document.getElementById('roomList');
+            if (state.rooms.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        Нет активных комнат<br>
+                        <span style="font-size:12px;">Создайте или присоединитесь к баттлу</span>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = state.rooms.map(room => {
+                const count = room.players.filter(p => p.name).length;
+                const maxPlayers = 2;
+                const status = room.status || 'waiting';
+                return `
+                    <div class="room-card">
+                        <div class="room-info">
+                            <div class="room-code">${room.id}</div>
+                            <div class="room-details">
+                                👥 ${count}/${maxPlayers} &nbsp;|&nbsp; 
+                                ⚡ ${room.players[0]?.bet || 0} монет &nbsp;|&nbsp;
+                                ${status === 'playing' ? '🔄 В процессе' : '⏳ Ожидание'}
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="joinRoomById('${room.id}')" ${count >= maxPlayers ? 'disabled' : ''}>
+                            ${count >= maxPlayers ? '❌ Занято' : '🔗 Войти'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCreateModal() {
+            document.getElementById('createModal').classList.add('active');
+            document.getElementById('roomNameInput').value = '';
+            document.getElementById('roomNameInput').focus();
+        }
+
+        function openJoinModal() {
+            document.getElementById('joinModal').classList.add('active');
+            document.getElementById('joinCodeInput').value = '';
+            document.getElementById('joinCodeInput').focus();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function createRoom() {
+            const nameInput = document.getElementById('roomNameInput');
+            let name = nameInput.value.trim() || 'Комната';
+            const code = generateCode();
+
+            if (state.rooms.find(r => r.id === code)) {
+                alert('Ошибка генерации, попробуйте ещё раз');
+                return;
+            }
+
+            const room = {
+                id: code,
+                name: name,
+                players: [
+                    { name: 'Вы', bet: 0, number: null, score: 0, opened: false },
+                    { name: null, bet: 0, number: null, score: 0, opened: false }
+                ],
+                status: 'waiting',
+                turn: 0,
+                winner: null,
+                chat: []
+            };
+
+            state.rooms.push(room);
+            state.currentRoom = code;
+            state.mySlot = 0;
+            save();
+            closeModal('createModal');
+            enterRoom(code);
+            addChatMessage('system', `💡 Комната "${name}" создана! Код: ${code}`);
+            renderRooms();
+        }
+
+        function joinRoom() {
+            const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+            if (!code) {
+                alert('Введите код комнаты');
+                return;
+            }
+            joinRoomById(code);
+            closeModal('joinModal');
+        }
+
+        function joinRoomById(code) {
+            const room = state.rooms.find(r => r.id === code);
+            if (!room) {
+                alert('Комната не найдена!');
+                return;
+            }
+
+            const emptySlot = room.players.findIndex(p => p.name === null);
+            if (emptySlot === -1) {
+                alert('Комната заполнена!');
+                return;
+            }
+
+            if (state.currentRoom === code) {
+                alert('Вы уже в этой комнате');
+                return;
+            }
+
+            if (room.players[0].name === 'Вы' || room.players[1].name === 'Вы') {
+                alert('Вы уже в этой комнате');
+                return;
+            }
+
+            room.players[emptySlot].name = 'Вы';
+            state.currentRoom = code;
+            state.mySlot = emptySlot;
+            save();
+            enterRoom(code);
+            addChatMessage('system', `👋 ${room.players[0].name || 'Игрок 1'} присоединился!`);
+            renderRooms();
+        }
+
+        function enterRoom(code) {
+            const room = state.rooms.find(r => r.id === code);
+            if (!room) return;
+
+            document.getElementById('roomsSection').style.display = 'none';
+            document.getElementById('roomActive').classList.add('active');
+            document.getElementById('roomCodeDisplay').textContent = room.id;
+
+            updateRoomUI(room);
+
+            document.getElementById('chatMessages').innerHTML = `
+                <div class="chat-msg system">💡 Вы в комнате ${room.id}</div>
+            `;
+            if (room.chat) {
+                room.chat.forEach(msg => {
+                    addChatMessage(msg.type, msg.text);
+                });
+            } else {
+                room.chat = [];
+            }
+
+            updateTurnIndicator(room);
+        }
+
+        function updateRoomUI(room) {
+            if (!room) room = state.rooms.find(r => r.id === state.currentRoom);
+            if (!room) return;
+
+            for (let i = 0; i < 2; i++) {
+                const slot = document.getElementById(`slot${i}`);
+                const player = room.players[i];
+                const numEl = document.getElementById(`num${i}`);
+                const scoreEl = document.getElementById(`score${i}`);
+                const statusEl = slot.querySelector('.player-status');
+
+                if (player.name) {
+                    slot.classList.add('occupied');
+                    slot.querySelector('.player-name').textContent = player.name;
+
+                    if (player.number !== null) {
+                        numEl.classList.remove('hidden');
+                        scoreEl.classList.remove('hidden');
+                        const numData = NUMBERS.find(n => n.value === player.number);
+                        numEl.textContent = player.number;
+                        numEl.className = `player-number rarity-${numData?.rarity || 'common'}`;
+                        scoreEl.textContent = `🎯 ${player.score || 0} очков`;
+                        statusEl.textContent = player.opened ? '✅ Открыто' : '⏳ Ожидает';
+                        statusEl.className = `player-status status-badge ${player.opened ? 'opened' : 'ready'}`;
+                    } else {
+                        numEl.classList.add('hidden');
+                        scoreEl.classList.add('hidden');
+                        statusEl.textContent = '🔄 Готовится...';
+                        statusEl.className = 'player-status status-badge ready';
+                    }
+                } else {
+                    slot.classList.remove('occupied');
+                    slot.querySelector('.player-name').textContent = `Игрок ${i + 1}`;
+                    numEl.classList.add('hidden');
+                    scoreEl.classList.add('hidden');
+                    statusEl.textContent = '⏳ Ожидание';
+                    statusEl.className = 'player-status status-badge waiting';
+                }
+            }
+
+            const allOpened = room.players.every(p => p.name && p.opened);
+            if (allOpened && room.players.every(p => p.name)) {
+                determineWinner(room);
+            }
+        }
+
+        function updateTurnIndicator(room) {
+            if (!room) room = state.rooms.find(r => r.id === state.currentRoom);
+            if (!room) return;
+
+            const indicator = document.getElementById('turnIndicator');
+            const openBtn = document.getElementById('openBtn');
+
+            const allReady = room.players.every(p => p.name && p.number !== null);
+            const allOpened = room.players.every(p => p.name && p.opened);
+
+            if (allOpened) {
+                indicator.textContent = '✅ Баттл завершён!';
+                openBtn.disabled = true;
+                return;
+            }
+
+            if (!allReady) {
+                indicator.textContent = '⏳ Ожидайте всех игроков...';
+                openBtn.disabled = true;
+                return;
+            }
+
+            const currentPlayer = room.players[room.turn];
+            if (currentPlayer.name === 'Вы') {
+                indicator.textContent = '🎯 Ваш ход! Открывайте!';
+                openBtn.disabled = false;
+            } else {
+                indicator.textContent = `⏳ Ход ${currentPlayer.name || 'соперника'}...`;
+                openBtn.disabled = true;
+            }
+        }
+
+        // ---------- ОТКРЫТИЕ ШКАТУЛКИ ----------
+        function openCase() {
+            const room = state.rooms.find(r => r.id === state.currentRoom);
+            if (!room) return;
+
+            if (room.players[room.turn].name !== 'Вы') {
+                alert('Сейчас не ваш ход!');
+                return;
+            }
+
+            if (room.players[state.mySlot].opened) {
+                alert('Вы уже открыли!');
+                return;
+            }
+
+            const bet = parseInt(document.getElementById('betAmount').value);
+            if (state.balance < bet) {
+                alert('Недостаточно монет!');
+                return;
+            }
+
+            state.balance -= bet;
+            updateBalance();
+
+            const num = rollNumber();
+            room.players[state.mySlot].number = num.value;
+            room.players[state.mySlot].score = num.value;
+            room.players[state.mySlot].bet = bet;
+            room.players[state.mySlot].opened = true;
+
+            room.players.forEach(p => {
+                if (p.name && p.bet === 0) p.bet = bet;
+            });
+
+            // Сохраняем число в коллекцию
+            state.collection.push({
+                value: num.value,
+                rarity: num.rarity,
+                label: num.label,
+                color: num.color,
+                obtained: Date.now()
+            });
+            save();
+
+            state.lastOpenedNumber = num;
+
+            showResult('🎰 ВЫПАЛО!', `Вы открыли число`, num.value, num.label, num.color, true);
+
+            addChatMessage('system', `🎰 ${room.players[state.mySlot].name} открыл(а) число ${num.value} (${num.label})`);
+
+            updateRoomUI(room);
+            room.turn = room.turn === 0 ? 1 : 0;
+            save();
+            updateTurnIndicator(room);
+
+            const allOpened = room.players.every(p => p.name && p.opened);
+            if (allOpened) {
+                determineWinner(room);
+            } else {
+                const nextPlayer = room.players[room.turn];
+                if (nextPlayer.name !== 'Вы' && nextPlayer.name) {
+                    setTimeout(() => botOpen(room), 1000);
+                }
+            }
+        }
+
+        // ---------- БОТ ----------
+        function botOpen(room) {
+            if (!room) room = state.rooms.find(r => r.id === state.currentRoom);
+            if (!room) return;
+
+            const botSlot = room.turn;
+            if (room.players[botSlot].name === 'Вы') return;
+            if (room.players[botSlot].opened) return;
+
+            const num = rollNumber();
+            room.players[botSlot].number = num.value;
+            room.players[botSlot].score = num.value;
+            room.players[botSlot].opened = true;
+
+            addChatMessage('system', `🤖 ${room.players[botSlot].name} открыл(а) число ${num.value} (${num.label})`);
+
+            updateRoomUI(room);
+            room.turn = room.turn === 0 ? 1 : 0;
+            save();
+            updateTurnIndicator(room);
+
+            const allOpened = room.players.every(p => p.name && p.opened);
+            if (allOpened) {
+                determineWinner(room);
+            } else {
+                const nextPlayer = room.players[room.turn];
+                if (nextPlayer.name !== 'Вы' && nextPlayer.name) {
+                    setTimeout(() => botOpen(room), 1000);
+                }
+            }
+        }
+
+        // ---------- ОПРЕДЕЛЕНИЕ ПОБЕДИТЕЛЯ ----------
+        function determineWinner(room) {
+            if (!room) room = state.rooms.find(r => r.id === state.currentRoom);
+            if (!room) return;
+
+            const scores = room.players.map(p => ({
+                name: p.name,
+                score: p.score || 0,
+                number: p.number
+            }));
+
+            let maxScore = -1;
+            let winner = null;
+            for (const s of scores) {
+                if (s.score > maxScore) {
+                    maxScore = s.score;
+                    winner = s;
+                }
+            }
+
+            const winners = scores.filter(s => s.score === maxScore);
+            if (winners.length > 1) {
+                winner = winners[Math.floor(Math.random() * winners.length)];
+            }
+
+            const totalBet = room.players.reduce((sum, p) => sum + (p.bet || 0), 0);
+            const prize = totalBet * 2;
+
+            if (winner.name === 'Вы') {
+                state.balance += prize;
+                updateBalance();
+                addChatMessage('system', `🏆 ВЫ ПОБЕДИЛИ! +${prize} монет! 🎉`);
+                showResult('🏆 ПОБЕДА!', `Вы выиграли ${prize} монет!`, winner.number, 'ЧИСЛО-ПОБЕДИТЕЛЬ', '#ffd700', false);
+            } else {
+                addChatMessage('system', `🏆 Победил ${winner.name} с числом ${winner.number}!`);
+                showResult('😔 ПОРАЖЕНИЕ', `Победил ${winner.name}`, winner.number, 'ЧИСЛО-ПОБЕДИТЕЛЬ', '#ffd700', false);
+            }
+
+            room.status = 'finished';
+            room.winner = winner.name;
+            save();
+
+            document.getElementById('openBtn').disabled = true;
+            document.getElementById('turnIndicator').textContent = '🏁 Баттл завершён!';
+
+            setTimeout(() => {
+                const idx = state.rooms.findIndex(r => r.id === room.id);
+                if (idx !== -1) {
+                    state.rooms.splice(idx, 1);
+                    if (state.currentRoom === room.id) {
+                        leaveRoom();
+                    }
+                    save();
+                    renderRooms();
+                }
+            }, 15000);
+        }
+
+        // ---------- ПОКАЗ РЕЗУЛЬТАТА ----------
+        let lastResultNumber = null;
+
+        function showResult(title, sub, number, rarity, color, showSellBtn) {
+            const overlay = document.getElementById('resultOverlay');
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultSub').textContent = sub;
+            document.getElementById('resultNumber').textContent = number;
+            document.getElementById('resultNumber').style.color = color || '#fff';
+            document.getElementById('resultRarity').textContent = rarity || '';
+
+            const sellBtn = document.getElementById('sellBtnResult');
+            if (showSellBtn && state.lastOpenedNumber) {
+                sellBtn.style.display = 'inline-block';
+                lastResultNumber = state.lastOpenedNumber;
+            } else {
+                sellBtn.style.display = 'none';
+            }
+
+            overlay.classList.add('active');
+        }
+
+        function closeResult() {
+            document.getElementById('resultOverlay').classList.remove('active');
+        }
+
+        // ---------- ПРОДАЖА ----------
+        function openSellModal() {
+            if (!lastResultNumber) {
+                alert('Нет числа для продажи!');
+                return;
+            }
+            closeResult();
+            document.getElementById('sellModal').classList.add('active');
+            document.getElementById('sellNumberDisplay').textContent = `Число: ${lastResultNumber.value} (${lastResultNumber.label})`;
+            document.getElementById('sellPriceInput').value = lastResultNumber.basePrice || 500;
+        }
+
+        function confirmSell() {
+            if (!lastResultNumber) {
+                alert('Нет числа для продажи!');
+                return;
+            }
+
+            const price = parseInt(document.getElementById('sellPriceInput').value);
+            if (isNaN(price) || price < 10) {
+                alert('Минимальная цена 10 монет');
+                return;
+            }
+
+            // Проверяем, есть ли число в коллекции
+            const idx = state.collection.findIndex(c =>
+                c.value === lastResultNumber.value &&
+                c.rarity === lastResultNumber.rarity
+            );
+            if (idx === -1) {
+                alert('Число не найдено в коллекции!');
+                return;
+            }
+
+            // Удаляем из коллекции
+            state.collection.splice(idx, 1);
+
+            // Добавляем на биржу
+            state.marketIdCounter++;
+            state.market.push({
+                id: state.marketIdCounter,
+                value: lastResultNumber.value,
+                rarity: lastResultNumber.rarity,
+                label: lastResultNumber.label,
+                color: lastResultNumber.color,
+                price: price,
+                seller: 'Вы',
+                timestamp: Date.now()
+            });
+
+            save();
+            closeModal('sellModal');
+            renderMarket();
+            renderCollection();
+            addChatMessage('system', `💰 Число ${lastResultNumber.value} выставлено на биржу за ${price} монет!`);
+            alert(`✅ Число ${lastResultNumber.value} выставлено на биржу за ${price} монет!`);
+            lastResultNumber = null;
+        }
+
+        // ---------- ПОКУПКА ----------
+        function buyFromMarket(marketId) {
+            const item = state.market.find(m => m.id === marketId);
+            if (!item) {
+                alert('Лот уже продан!');
+                renderMarket();
+                return;
+            }
+
+            if (state.balance < item.price) {
+                alert(`Недостаточно монет! Нужно ${item.price}, у вас ${state.balance}`);
+                return;
+            }
+
+            if (item.seller === 'Вы') {
+                alert('Вы не можете купить свой собственный лот!');
+                return;
+            }
+
+            // Списываем монеты
+            state.balance -= item.price;
+            updateBalance();
+
+            // Добавляем число в коллекцию
+            state.collection.push({
+                value: item.value,
+                rarity: item.rarity,
+                label: item.label,
+                color: item.color,
+                obtained: Date.now()
+            });
+
+            // Удаляем лот с биржи
+            state.market = state.market.filter(m => m.id !== marketId);
+
+            save();
+            renderMarket();
+            renderCollection();
+            addChatMessage('system', `🛒 Вы купили число ${item.value} (${item.label}) за ${item.price} монет!`);
+            alert(`✅ Вы купили число ${item.value} за ${item.price} монет!`);
+        }
+
+        // ---------- РЕНДЕР БИРЖИ ----------
+        function renderMarket() {
+            const grid = document.getElementById('marketGrid');
+
+            if (state.market.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        На бирже пока нет лотов<br>
+                        <span style="font-size:12px;">Откройте шкатулку и выставите редкое число на продажу!</span>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = state.market.map(item => {
+                const rarityClass = `rarity-${item.rarity}`;
+                return `
+                    <div class="market-item">
+                        <div class="number ${rarityClass}">${item.value}</div>
+                        <div class="rarity-label" style="color:${item.color}">${item.label}</div>
+                        <div class="price">🪙 ${item.price} монет</div>
+                        <div class="seller">👤 ${item.seller}</div>
+                        <button class="btn btn-gold btn-sm" onclick="buyFromMarket(${item.id})" style="margin-top:10px;width:100%;">
+                            КУПИТЬ
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ---------- РЕНДЕР КОЛЛЕКЦИИ ----------
+        function renderCollection() {
+            const grid = document.getElementById('collectionGrid');
+            document.getElementById('collectionCount').textContent = `${state.collection.length} чисел`;
+
+            if (state.collection.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        У вас пока нет чисел<br>
+                        <span style="font-size:12px;">Откройте шкатулку в баттле!</span>
+                    </div>
+                `;
+                return;
+            }
+
+            // Группируем по значениям
+            const grouped = {};
+            state.collection.forEach(item => {
+                const key = `${item.value}_${item.rarity}`;
+                if (!grouped[key]) {
+                    grouped[key] = { ...item, count: 0 };
+                }
+                grouped[key].count++;
+            });
+
+            const items = Object.values(grouped);
+
+            grid.innerHTML = items.map(item => {
+                const rarityClass = `rarity-${item.rarity}`;
+                return `
+                    <div class="collection-item">
+                        <div class="number ${rarityClass}">${item.value}</div>
+                        <span class="rarity-label" style="color:${item.color}">${item.label}</span>
+                        <div style="font-size:11px;color:rgba(255,255,255,0.3);">×${item.count}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ---------- ВЫХОД ИЗ КОМНАТЫ ----------
+        function leaveRoom() {
+            const room = state.rooms.find(r => r.id === state.currentRoom);
+            if (room) {
+                if (state.mySlot !== null) {
+                    room.players[state.mySlot] = { name: null, bet: 0, number: null, score: 0, opened: false };
+                }
+                if (!room.players.some(p => p.name)) {
+                    const idx = state.rooms.indexOf(room);
+                    if (idx !== -1) state.rooms.splice(idx, 1);
+                }
+                save();
+            }
+
+            state.currentRoom = null;
+            state.mySlot = null;
+            document.getElementById('roomsSection').style.display = 'block';
+            document.getElementById('roomActive').classList.remove('active');
+            renderRooms();
+            addChatMessage('system', '💡 Вы вышли из комнаты');
+        }
+
+        // ---------- СБРОС КОМНАТЫ ----------
+        function resetRoom() {
+            const room = state.rooms.find(r => r.id === state.currentRoom);
+            if (!room) return;
+
+            room.players.forEach(p => {
+                p.number = null;
+                p.score = 0;
+                p.opened = false;
+                p.bet = 0;
+            });
+            room.turn = 0;
+            room.status = 'waiting';
+            room.winner = null;
+            save();
+            updateRoomUI(room);
+            updateTurnIndicator(room);
+            document.getElementById('openBtn').disabled = false;
+            addChatMessage('system', '🔄 Комната сброшена!');
+        }
+
+        // ---------- ЧАТ ----------
+        function addChatMessage(type, text) {
+            const container = document.getElementById('chatMessages');
+            const msg = document.createElement('div');
+            msg.className = `chat-msg ${type === 'system' ? 'system' : ''}`;
+            msg.innerHTML = text;
+            container.appendChild(msg);
+            container.scrollTop = container.scrollHeight;
+
+            const room = state.rooms.find(r => r.id === state.currentRoom);
+            if (room) {
+                if (!room.chat) room.chat = [];
+                room.chat.push({ type, text });
+                if (room.chat.length > 100) room.chat.shift();
+                save();
+            }
+        }
+
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+            if (!state.currentRoom) {
+                alert('Вы не в комнате!');
+                return;
+            }
+            addChatMessage('user', `<span class="msg-name">Вы:</span> ${text}`);
+            input.value = '';
+        }
+
+        // ---------- АВТОМАТИЧЕСКАЯ ОЧИСТКА ----------
+        setInterval(() => {
+            state.rooms = state.rooms.filter(r => r.status !== 'finished');
+            if (!state.rooms.find(r => r.id === state.currentRoom)) {
+                if (state.currentRoom) {
+                    leaveRoom();
+                }
+            }
+            save();
+            renderRooms();
+        }, 30000);
+
+        // ---------- ЗАПУСК ----------
+        init();
+
+        console.log('🥚 Pashalnaya.Cifra с биржей загружена!');
+        console.log('📋 Список чисел:', NUMBERS);
+        console.log('🏦 Биржа работает!');
+    </script>
+</body>
+</html>
